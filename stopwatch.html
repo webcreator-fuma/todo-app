@@ -28,6 +28,11 @@
     cursor: pointer;
   }
   button:hover { background: #1d4ed8; }
+  #laps {
+    list-style: none;
+    padding: 0;
+    font-size: 18px;
+  }
 </style>
 </head>
 <body>
@@ -35,8 +40,10 @@
     <p>スタートボタンを押すと計測が開始されます。</p> 
      <button id="start">スタート</button>
      <button id="stop">ストップ</button>
-    <button id="reset">リセット</button>
+     <button id="reset">リセット</button>
+     <button id="lap">ラップ</button>
     <p id="timer">0.0</p>
+    <ul id="laps"></ul>
 
 <script>
   
@@ -44,7 +51,8 @@
   const startBtn = document.getElementById("start");
   const stopBtn = document.getElementById("stop");
   const resetBtn = document.getElementById("reset");
-  
+  const lapsEl = document.getElementById("laps");
+  const lapBtn = document.getElementById("lap");
   let timerId = null;
   let seconds = 0;
 
@@ -64,8 +72,13 @@
     timerId = null;
     seconds = 0;
     timerEl.textContent = seconds.toFixed(1);
+    lapsEl.textContent = "";
   });
-
+  lapBtn.addEventListener("click", function () {
+    const li = document.createElement("li");
+    li.textContent = seconds.toFixed(1);
+    lapsEl.appendChild(li);
+  });
 </script>
 </body>
 </html>
