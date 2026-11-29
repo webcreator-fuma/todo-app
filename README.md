@@ -56,6 +56,14 @@ https://webcreator-fuma.github.io/todo-app/counter.html
 - 日本語、漢字も一文字で数える
 - すべて消すと０に戻る
 
+## 8. ストップウォッチ
+https://webcreator-fuma.github.io/todo-app/stopwatch.html
+
+- リアルタイムで計測をする
+- スタート、ストップ、リセットのボタンがある
+- リセットを押すと０に戻る
+- ストップボタンを押しても続きから再開できる
+
 ## 使用技術
 HTML / CSS / JavaScript
 
