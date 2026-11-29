@@ -63,6 +63,7 @@ https://webcreator-fuma.github.io/todo-app/stopwatch.html
 - スタート、ストップ、リセットのボタンがある
 - リセットを押すと０に戻る
 - ストップボタンを押しても続きから再開できる
+- ラップボタンで途中の時間を記録できる
 
 ## 使用技術
 HTML / CSS / JavaScript
