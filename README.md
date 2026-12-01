@@ -65,6 +65,13 @@ https://webcreator-fuma.github.io/todo-app/stopwatch.html
 - ストップボタンを押しても続きから再開できる
 - ラップボタンで途中の時間を記録できる
 
+## 9. BMI計算機
+https://webcreator-fuma.github.io/todo-app/bmi.html
+
+- 身長、体重を入れるとBMIを計算する
+- 数字は少数1桁まで表示される
+- 入力が０以下だと注意が出る
+
 ## 使用技術
 HTML / CSS / JavaScript
 
