@@ -72,6 +72,13 @@ https://webcreator-fuma.github.io/todo-app/bmi.html
 - 数字は少数1桁まで表示される
 - 入力が０以下だと注意が出る
 
+## 10. クイズ
+https://webcreator-fuma.github.io/todo-app/quiz.html
+
+- ３問のクイズが出る
+- クイズは３つの選択式
+- 最後に自分の正解数が出る
+
 ## 使用技術
 HTML / CSS / JavaScript
 
@@ -81,3 +88,5 @@ HTML / CSS / JavaScript
 - 時間で動く処理(setInterval)
 - ボタンの押下を式として組み立てて計算する処理
 - GitHub Pagesでの公開
+- 関数
+- setTimeout
