@@ -43,7 +43,9 @@
 const quizzes = [
     { question: "日本の首都はどこですか？", choices: ["東京", "大阪", "京都"], answer: 0 },
     { question: "富士山の高さは何メートルですか？", choices: ["3000m", "3776m", "4000m"], answer: 1 },
-    { question: "日本の国旗の色は何色ですか？", choices: ["青と白", "緑と白", "赤と白"], answer: 2 }   
+    { question: "日本の国旗の色は何色ですか？", choices: ["青と白", "緑と白", "赤と白"], answer: 2 }, 
+    { question: "日本の通貨単位は何ですか？", choices: ["ドル", "ユーロ", "円"], answer: 2 }, 
+    { question: "日本の国鳥は何ですか？", choices: ["キジ", "カラス", "スズメ"], answer: 0 }
 ];
 //何問正解したかを数える
 let score = 0;
@@ -79,12 +81,22 @@ function showQuestion() {
         else {
             document.getElementById("question").textContent = "クイズ終了！";
             document.getElementById("choices").textContent = "";
-            document.getElementById("result").textContent = "あなたの正解数は " + score + " 問です。";
+            document.getElementById("result").textContent = "あなたの正解数は " + quizzes.length + " 問中 " + score + " 問です。";
+            //クイズが終わったら、今回の点数が前回のベスト記録より高い場合は、ベスト記録を更新する
+            if (score > best) {
+                best = score;
+                //正解数のベスト記録を保存する
+                localStorage.setItem("bestScore", best);
+            }
+            //ベスト記録を画面に表示する
+            document.getElementById("result").textContent += "これまでのベスト記録: " + best + " 問";
         }
     });
     choicesEl.appendChild(btn);
 });
 }
+//正解数のベスト記録を取り出す
+ let best = Number(localStorage.getItem("bestScore")) || 0;
 showQuestion();
 </script>    
 </body>
