@@ -78,6 +78,7 @@ https://webcreator-fuma.github.io/todo-app/quiz.html
 - ３問のクイズが出る
 - クイズは３つの選択式
 - 最後に自分の正解数が出る
+- これまでのベスト記録が保存される
 
 ## 使用技術
 HTML / CSS / JavaScript
