@@ -80,6 +80,15 @@ https://webcreator-fuma.github.io/todo-app/quiz.html
 - 最後に自分の正解数が出る
 - これまでのベスト記録が保存される
 
+## 11. 神経衰弱
+https://webcreator-fuma.github.io/todo-app/memory.html
+
+- 12枚の❓が書かれたカードがある
+- ❓を押すと隠れた絵が出てくる
+- 同じ絵が揃うとそのまま残るが違うと一秒後に裏返る
+- カードの位置は毎ゲームシャッフルされる
+- すべて揃うとクリアが表示される
+
 ## 使用技術
 HTML / CSS / JavaScript
 
@@ -91,3 +100,5 @@ HTML / CSS / JavaScript
 - GitHub Pagesでの公開
 - 関数
 - setTimeout
+- シャッフル
+- gridでカードを格子状に並べる
