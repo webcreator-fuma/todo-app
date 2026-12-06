@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>神経衰弱</title>
+    <style>
+  body {
+    font-family: sans-serif;
+    text-align: center;
+    background: #fffbe6;
+    margin-top: 60px;
+  }
+  h1 { color: #2563eb; }
+  #board { display: grid; 
+   grid-template-columns: repeat(4, 80px);
+   gap: 10px;
+   justify-content:center;
+  }
+    #board div {
+        background: white;
+        font-size: 32px;
+        border-radius: 8px;
+        padding: 16px 0;
+        cursor: pointer;
+    }
+
+</style>
+</head>
+<body>
+    <h1>神経衰弱</h1>
+    <p>カードをクリックしてペアを見つけよう！</p>
+       <div id="board"></div>
+    <script>
+        // カードの内容を用意する
+        const symbols = ["🍎", "🍌", "🍇", "🍉", "🍓", "🍒","🍎", "🍌", "🍇", "🍉", "🍓", "🍒"];
+        // カードをシャッフルする
+        for (let i = symbols.length - 1; i > 0; i--) {
+             const j = Math.floor(Math.random() * (i + 1));
+             [symbols[i], symbols[j]] = [symbols[j], symbols[i]];
+            }
+            let first = null;
+            let locked = false;
+            let pairs = 0;
+            //　カードを並べる
+            const board = document.getElementById("board");
+         symbols.forEach(function (symbol) {
+            const card = document.createElement("div");
+             card.textContent = "❓";
+             card.dataset.symbol =symbol;
+             //  一枚めくる
+             card.addEventListener("click", function () {
+                if (locked) return;
+                if (card.classList.contains("matched")) return;
+                 card.textContent = symbol;
+                 if (first === null) {
+                     first = card;
+                    }
+                    //　二枚めくる
+                    else{
+                        // ペアが揃ったか確認する
+                        if (first.dataset.symbol === symbol) {
+                            first.classList.add("matched");
+                            card.classList.add("matched");
+                            pairs++;
+                            // 全部のペアが揃ったらクリアメッセージを表示する
+                            if (pairs === symbols.length / 2) {
+                                document.querySelector("p").textContent = "おめでとう！全てのペアを見つけました！";
+                            }
+                            first = null;
+                            // ペアが違ったとき一秒待ってからカードを裏返す
+                        } else {
+                             locked = true;
+                             setTimeout(function () {
+                            first.textContent = "❓";
+                            card.textContent = "❓";
+                            first = null;
+                            locked = false;
+                        
+                        }, 1000);
+                    }
+                    }
+             });
+             board.appendChild(card);
+         });
+
+         
+    </script>
+</body>
+</html>
