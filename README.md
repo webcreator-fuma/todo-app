@@ -89,6 +89,15 @@ https://webcreator-fuma.github.io/todo-app/memory.html
 - カードの位置は毎ゲームシャッフルされる
 - すべて揃うとクリアが表示される
 
+## 12. 色当てゲーム
+https://webcreator-fuma.github.io/todo-app/color.html
+
+- 文字の色を当てる
+- 文字と色はランダムで決まる
+- 正解数がカウントされる
+- ボタンを押すと一秒後に次の問題に進む
+
+
 ## 使用技術
 HTML / CSS / JavaScript
 
