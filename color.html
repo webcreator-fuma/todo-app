@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>色当てゲーム</title>
+     <style>
+  body {
+    font-family: sans-serif;
+    text-align: center;
+    background: #fffbe6;
+    margin-top: 60px;
+  }
+  h1 { color: #2571eb; }
+  #result {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 30px 0;
+  }
+  #word {
+    font-size: 60px;
+    font-weight: bold;
+    margin:20px 0;
+  }
+  button{
+    font-size: 20px;
+    padding: 10px 20px;
+    margin: 6px;
+  }
+</style>
+</head>
+<body>
+    <h1>色当てゲーム</h1>
+    <p>表示される文字の色を当ててください。</p>
+    <div id="word"></div>
+    <div id="buttons"></div>
+    <div id="result"></div>
+    <div id="score">正解の数：０問</div>
+    <script>
+        // 色のリストを用意する
+        const colors = [{ name: "あか", value: "red" }, { name: "あお", value: "blue" },
+                        { name: "みどり", value: "green" }, { name: "きいろ", value: "yellow" }];
+        // 色の名前をランダムに選ぶ
+         let textColor;
+         // 問題の正解数を数える
+          let score = 0;
+          const scoreEl = document.getElementById("score");
+        function showWord() {
+             document.getElementById("result").textContent = "";
+           const wordColor = colors[Math.floor(Math.random() * colors.length)];
+        // 文字の色をランダムに選ぶ
+           textColor = colors[Math.floor(Math.random() * colors.length)];
+           const wordEl = document.getElementById("word");
+           wordEl.textContent = wordColor.name;
+           wordEl.style.color = textColor.value;
+        }
+        showWord();
+        // ユーザーに色のボタンを表示する
+        colors.forEach(function(c) {
+            const btn = document.createElement("button");
+            btn.textContent = c.name;
+            // 入力が正しいか判定する
+                btn.addEventListener("click", function() {
+                if (c.value === textColor.value) {
+                    document.getElementById("result").textContent = "正解！";
+                    //　正解の時に1増やす
+                    score++;
+                    // 画面に表示する
+                    document.getElementById("score").textContent = "正解の数:" + score + " 問";
+                } else {
+                    document.getElementById("result").textContent = "不正解！";
+                }
+                 //1秒後に次の問題を表示 
+                setTimeout(showWord, 1000); 
+            });
+            document.getElementById("buttons").appendChild(btn);
+        });
+    </script>
+</body>
+</html>
