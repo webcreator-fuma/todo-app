@@ -97,6 +97,15 @@ https://webcreator-fuma.github.io/todo-app/color.html
 - 正解数がカウントされる
 - ボタンを押すと一秒後に次の問題に進む
 
+## 13. タイピングゲーム
+https://webcreator-fuma.github.io/todo-app/typing.html
+
+- 時間内に出てる文字を打とう
+- 10個の単語からランダムに出る
+- 正解数がカウントされる
+- 文字が正しく打てていたら次の問題に進む
+- 制限時間の30秒が来ると、入力できなくなって終了
+
 
 ## 使用技術
 HTML / CSS / JavaScript
@@ -111,3 +120,6 @@ HTML / CSS / JavaScript
 - setTimeout
 - シャッフル
 - gridでカードを格子状に並べる
+- inputイベントで入力を判定した
+- setIntervalとclearIntervalでカウントダウンを作った
+- 入力欄をdisabledで使えなくした
