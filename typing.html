@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>タイピングゲーム</title>
+     <style>
+  body {
+    font-family: sans-serif;
+    text-align: center;
+    background: #fffbe6;
+    margin-top: 60px;
+  }
+  h1 { color: #2563eb; }
+  #input {
+    font-size: 24px;
+    padding: 10px;
+  }
+  #word {
+    font-size: 60px;
+    font-weight: bold;
+    margin:20px 0;
+  }
+  #time {
+    font-size: 24px;
+    margin: 10px;
+  }
+  #score {
+    font-size: 24px;
+    margin: 10px;
+  }
+ 
+</style>
+</head>
+<body>
+    <h1>タイピングゲーム</h1>
+       <p>制限時間内に正しく文字を打とう！</p>
+     <div id="word"></div>
+     <input type="text" id="input">
+     <div id="time">残り30秒</div>
+     <div id="score">0単語</div>
+<script>
+    // 文字のリストを用意する
+     const words = ["apple", "banana", "orange", "grapes", "kiwi", "watermelon", "peach", "strawberry", "mango",
+                    "pineapple" ];
+        let score = 0;
+        let current = "";
+     // ランダムに文字を出す
+         const wordEl = document.getElementById("word");
+         function showWord() {
+            current = words[Math.floor(Math.random() * words.length)];
+            wordEl.textContent = current;
+         }
+         showWord();
+         // タイマーで時間を知らせる
+         const timeEl = document.getElementById("time");
+           let timeLeft = 30;
+             let timerId = setInterval(function () {
+                 timeLeft--;
+                 timeEl.textContent = "残り" + timeLeft + "秒";
+                 // 時間切れになったらゲームを終わる
+                if ( timeLeft <= 0) {
+                    clearInterval(timerId);
+                    wordEl.textContent = "終了！";
+                    inputEl.disabled = true;
+                }
+              }, 1000);
+              const scoreEl = document.getElementById("score");
+              // 文字の入力欄を作る
+             const inputEl = document.getElementById("input");
+             inputEl.addEventListener("input", function () {
+              // 入力が正しか判定する
+             if (inputEl.value === current ) {
+                 // 点数を出す
+              score++
+               scoreEl.textContent = score + "単語"; 
+               inputEl.value = "";
+               showWord();
+              }    
+          });
+         
+</script>
+    
+</body>
+</html>
