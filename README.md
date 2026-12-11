@@ -105,6 +105,7 @@ https://webcreator-fuma.github.io/todo-app/typing.html
 - 正解数がカウントされる
 - 文字が正しく打てていたら次の問題に進む
 - 制限時間の30秒が来ると、入力できなくなって終了
+- もう一回ボタンで何度でも遊べる
 
 
 ## 使用技術
@@ -123,3 +124,4 @@ HTML / CSS / JavaScript
 - inputイベントで入力を判定した
 - setIntervalとclearIntervalでカウントダウンを作った
 - 入力欄をdisabledで使えなくした
+- 関数にまとめて何回でも呼べるようにした
