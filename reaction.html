@@ -27,17 +27,29 @@
       <p>自分の反射神経を確かめよう！</p>
        <div id="message">ボタンを押してスタート</div>
        <button id="button">スタート</button>
+       <div id="best"></div>
       <script>
         //画面に「待て・今！」を用意する
         let startTime = 0;
         let timeoutId;
         const messageEl = document.getElementById("message");
          const buttonEl = document.getElementById("button");
+          const bestEl = document.getElementById("best");
         //ボタンを押したらランダムな時間を決める
          buttonEl.addEventListener("click",function () {
+           //もう一度押されたら、今の時間との差を出す
             if (messageEl.textContent === "今！") {
                 let reaction = Date.now() - startTime;
                 messageEl.textContent = reaction + "ミリ秒";
+                 //反応時間を取り出した後、今までのベスト記録を出す
+          let best = localStorage.getItem("best");
+          //取り出した中身を、数字に直す
+          //今回の記録と比べ今回のほうが早かったらベスト記録を更新して保存する
+           if (best === null || reaction < Number(best) ) {
+             localStorage.setItem("best",reaction);
+            }
+            //ベスト記録を画面に表示する
+               bestEl.textContent = "ベスト:" + localStorage.getItem("best") + "ミリ秒";
                 document.body.style.background =  "#fffbe6";
                 return;
             }
@@ -52,13 +64,17 @@
             let waitTime = 1000 + Math.random() * 2000;
             //その時間がたったら画面を「今！」に変える
             timeoutId = setTimeout(function () {
-                messageEl.textContent = "今！";
-                document.body.style.background = "#6bdc7a";
+              messageEl.textContent = "今！";
+              document.body.style.background = "#6bdc7a";
+              //その時の時間を覚えておく
                 startTime = Date.now();
             }, waitTime);
-         });
-        //その時の時間を覚えておく
-        //もう一度押されたら、今の時間との差を出す
+          });
+          let saved = localStorage.getItem("best");
+           if (saved !== null) {
+            bestEl.textContent = "ベスト:" + saved + "ミリ秒";
+           }
+         
 
       </script>
     
