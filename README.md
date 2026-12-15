@@ -107,6 +107,14 @@ https://webcreator-fuma.github.io/todo-app/typing.html
 - 制限時間の30秒が来ると、入力できなくなって終了
 - もう一回ボタンで何度でも遊べる
 
+## 14. 反射神経ゲーム
+https://webcreator-fuma.github.io/todo-app/reaction.html
+
+- ボタンを押して画面の文字が「今！」に変わった瞬間にもう一度ボタンを押す
+- ランダムな時間の後に文字が「今！」に変わる
+- 反応時間をミリ秒で表示する
+- 早く押すとフライングになる
+- もう一回押すと何回も遊べる
 
 ## 使用技術
 HTML / CSS / JavaScript
@@ -125,3 +133,6 @@ HTML / CSS / JavaScript
 - setIntervalとclearIntervalでカウントダウンを作った
 - 入力欄をdisabledで使えなくした
 - 関数にまとめて何回でも呼べるようにした
+- Date.now()で時間を測った
+- clearTimeoutでタイマーを止めた
+- document.body.style.backgroundで背景の色を変えた
