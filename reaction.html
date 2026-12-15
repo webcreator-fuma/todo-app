@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>反射神経ゲーム</title>
+    <style>
+    body {
+    font-family: sans-serif;
+    text-align: center;
+    background: #fffbe6;
+    margin-top: 60px;
+  }
+  h1 { color: #2563eb; }
+  #message {
+    font-size: 40px;
+    margin: 30px 0;
+  }
+  button {
+    font-size: 20px;
+    padding: 10px 20px;
+  }
+</style>
+</head>
+<body>
+    <h1>反射神経ゲーム</h1>
+      <p>自分の反射神経を確かめよう！</p>
+       <div id="message">ボタンを押してスタート</div>
+       <button id="button">スタート</button>
+      <script>
+        //画面に「待て・今！」を用意する
+        let startTime = 0;
+        let timeoutId;
+        const messageEl = document.getElementById("message");
+         const buttonEl = document.getElementById("button");
+        //ボタンを押したらランダムな時間を決める
+         buttonEl.addEventListener("click",function () {
+            if (messageEl.textContent === "今！") {
+                let reaction = Date.now() - startTime;
+                messageEl.textContent = reaction + "ミリ秒";
+                document.body.style.background =  "#fffbe6";
+                return;
+            }
+            if (messageEl.textContent === "待って...") {
+                clearTimeout(timeoutId);
+                messageEl.textContent = "早すぎ！";
+                document.body.style.background = "#fffbe6";
+                return;
+            }
+            messageEl.textContent = "待って..."
+            document.body.style.background = "#ff6b6b";
+            let waitTime = 1000 + Math.random() * 2000;
+            //その時間がたったら画面を「今！」に変える
+            timeoutId = setTimeout(function () {
+                messageEl.textContent = "今！";
+                document.body.style.background = "#6bdc7a";
+                startTime = Date.now();
+            }, waitTime);
+         });
+        //その時の時間を覚えておく
+        //もう一度押されたら、今の時間との差を出す
+
+      </script>
+    
+</body>
+</html>
