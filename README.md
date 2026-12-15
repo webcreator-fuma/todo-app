@@ -115,6 +115,7 @@ https://webcreator-fuma.github.io/todo-app/reaction.html
 - 反応時間をミリ秒で表示する
 - 早く押すとフライングになる
 - もう一回押すと何回も遊べる
+- ベスト記録が保存され、次に開いても残る
 
 ## 使用技術
 HTML / CSS / JavaScript
@@ -136,3 +137,5 @@ HTML / CSS / JavaScript
 - Date.now()で時間を測った
 - clearTimeoutでタイマーを止めた
 - document.body.style.backgroundで背景の色を変えた
+- localStorageでベスト記録を保存した
+- 保存がないときはnullが返ってくるので先に調べる(=== nullと||)
