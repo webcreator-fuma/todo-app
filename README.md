@@ -117,6 +117,17 @@ https://webcreator-fuma.github.io/todo-app/reaction.html
 - もう一回押すと何回も遊べる
 - ベスト記録が保存され、次に開いても残る
 
+## 15. モグラ叩きゲーム
+https://webcreator-fuma.github.io/todo-app/mole.html
+
+- スタートボタンを押すと9個のマスに0.8秒間隔でモグラが出てくる
+- 制限時間は30秒
+- モグラが出てくる位置はランダム
+- 正しく押すと叩いた合計が1追加される
+- ゲームが終わると自分の自己ベストが記録される
+- スタートボタンを押すと何度も遊べる
+
+
 ## 使用技術
 HTML / CSS / JavaScript
 
