@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>モグラたたきゲーム</title>
+      <style>
+  body {
+    font-family: sans-serif;
+    text-align: center;
+    background: #fffbe6;
+    margin-top: 60px;
+  }
+  h1 { color: #2563eb; }
+  #board {
+    display: grid;
+    grid-template-columns: repeat(3, 80px);
+    gap: 10px;
+    width: 270px;
+    margin: 20px auto;
+  }
+  #board button {
+    width: 80px;
+    height: 80px;
+    font-size: 40px;
+  }
+</style>
+</head>
+<body>
+    <h1>モグラたたきゲーム</h1>
+        <p>出てきたモグラをたたいてベスト記録を目指そう！</p>
+        <div id="info">残り30秒 / 0点</div>
+        <div id="board"></div>
+        <button id="start">スタート</button>
+    <script>
+        //9個の穴を用意する
+        const board = document.getElementById("board");
+        const holes =[];
+        for (let i = 0; i < 9; i++){
+            const hole = document.createElement("button");
+             hole.textContent = "";
+             board.appendChild(hole);
+             holes.push(hole);
+             //モグラの穴をクリックしたら、点数を増やす
+             hole.addEventListener("click",function () {
+                if (i === moleIndex) {
+                    score++;
+                    holes[moleIndex].textContent = "";
+                    moleIndex = -1;
+                    info.textContent = "残り" + timeLeft + "秒 / " + score + "点";
+                }
+             });
+              }
+        //スタートを押したら、点数と残り時間をリセットする
+        let score = 0;
+        let timeLeft = 30;
+        let moleIndex = -1;
+        let moleTimer;
+        let countTimer;
+        const info = document.getElementById("info");
+        const startButton = document.getElementById("start");
+        startButton.addEventListener("click",function () {
+            clearInterval(moleTimer);
+            clearInterval(countTimer);
+            score = 0;
+            timeLeft = 30;
+            info.textContent = "残り30秒 / 0点";
+            //1秒ごとに、残り時間を減らす
+            countTimer = setInterval(function () {
+                timeLeft--;
+                info.textContent = "残り" + timeLeft + "秒 / " + score + "点";
+                //0秒になったら、止めて、ベスト記録を保存する
+                if (timeLeft <= 0) {
+                    clearInterval(countTimer);
+                    clearInterval(moleTimer);
+                    if (moleIndex !== -1) {
+                    holes[moleIndex].textContent = "";
+                    moleIndex = -1;
+                    let best = localStorage.getItem("moleBest",score);
+                       if (best === null || score > Number(best)) {
+                        localStorage.setItem("moleBest",score);
+                       }
+                    info.textContent = "終了！" + score + "点 / ベスト" + localStorage.getItem("moleBest") + "点";           
+                 }
+                }
+            }, 1000);
+            //0.8秒ごとに、ランダムな穴にモグラを出す
+            moleTimer = setInterval(function () {
+                 if (moleIndex !== -1) {
+                    holes[moleIndex].textContent = "";
+                     }
+                 moleIndex = Math.floor(Math.random() * 9);
+                 holes[moleIndex].textContent = "🐹";
+            }, 800);
+         });
+
+
+
+    </script>
+    
+</body>
+</html>
