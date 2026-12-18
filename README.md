@@ -150,3 +150,7 @@ HTML / CSS / JavaScript
 - document.body.style.backgroundで背景の色を変えた
 - localStorageでベスト記録を保存した
 - 保存がないときはnullが返ってくるので先に調べる(=== nullと||)
+- forで穴を9個作って、pushで配列に入れた
+- let iのおかげで、クリックした穴の番号がわかる
+- タイマーを２つ使って、両方止めた
+- localStorageで、大きいほうをベスト記録にした
