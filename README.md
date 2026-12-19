@@ -127,6 +127,12 @@ https://webcreator-fuma.github.io/todo-app/mole.html
 - ゲームが終わると自分の自己ベストが記録される
 - スタートボタンを押すと何度も遊べる
 
+## 16. 天気アプリ
+https://webcreator-fuma.github.io/todo-app/weather.html
+
+- 都市のボタンを押すと天気と気温が出る
+- 天気によって背景色が変わる
+
 
 ## 使用技術
 HTML / CSS / JavaScript
@@ -154,3 +160,5 @@ HTML / CSS / JavaScript
 - let iのおかげで、クリックした穴の番号がわかる
 - タイマーを２つ使って、両方止めた
 - localStorageで、大きいほうをベスト記録にした
+- cities.lengthで繰り返した
+- else ifで天気ごとに分けた
