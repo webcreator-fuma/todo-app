@@ -162,3 +162,4 @@ HTML / CSS / JavaScript
 - localStorageで、大きいほうをベスト記録にした
 - cities.lengthで繰り返した
 - else ifで天気ごとに分けた
+- 配列とオブジェクトで都市のデータを作った
