@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天気アプリ</title>
+<style>
+    body {
+    font-family: sans-serif;
+    text-align: center;
+    background: #fffbe6;
+    margin-top: 60px;
+  }
+  h1 { color: #2563eb; }
+  #buttons button {
+    font-size: 18px;
+    padding: 10px 20px;
+    margin: 5px;
+  }
+  #result {
+    font-size: 28px;
+    margin-top: 30px;
+  }
+</style>
+</head>
+<body>
+    <h1>天気アプリ</h1>
+    <p>今日の天気は？</p>
+       <div id="buttons"></div>
+       <div id="result">都市を選んでね</div>
+<script>
+    //都市のデータを用意する
+    const cities = [
+        { name: "東京", weather: "晴れ", temp: 18},
+         { name: "大阪", weather: "曇り", temp: 15},
+          { name: "札幌", weather: "雪", temp: -3},
+           { name: "福岡", weather: "雨", temp: 7},
+    ];
+    //都市のボタンを並べる
+    const buttons = document.getElementById("buttons");
+    const result = document.getElementById("result");
+      for (let i = 0; i < cities.length; i++) {
+        const btn = document.createElement("button");
+        btn.textContent = cities[i].name;
+        buttons.appendChild(btn);
+        //ボタンを押したらその都市のデータを取り出す
+        btn.addEventListener("click",function () {
+            //天気と気温を画面に出す
+            result.textContent = 
+            cities[i].name + ":" +
+            cities[i].weather + " " +
+            cities[i].temp + "度";
+            //天気に合わせて背景色を変える
+              if (cities[i].weather === "晴れ") {
+                document.body.style.background = "#ffe08a";
+              } else if 
+              (cities[i].weather === "曇り") {
+                document.body.style.background = "#d0d4d9";
+               } else if 
+               (cities[i].weather === "雨") {
+                document.body.style.background = "#8ab4f8";
+               } else if 
+               (cities[i].weather === "雪") {
+                document.body.style.background = "#f4f8ff";
+               }  
+               
+            });
+        }
+</script>
+    
+</body>
+</html>
