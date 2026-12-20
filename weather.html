@@ -39,33 +39,47 @@
     //都市のボタンを並べる
     const buttons = document.getElementById("buttons");
     const result = document.getElementById("result");
+      function showCity(i) {
+         result.textContent =
+          cities[i].name + ":" +
+          cities[i].weather + " " +
+          cities[i].temp + "度";
+          //天気に合わせて背景色を変える
+          if (cities[i].weather === "晴れ") {
+              document.body.style.background = "#ffe08a";
+                } else if
+                (cities[i].weather === "曇り") {
+                  document.body.style.background = "#d0d4d9";
+                } else if 
+                (cities[i].weather === "雨") {
+                  document.body.style.background = "#8ab4f8";
+                } else if 
+                 (cities[i].weather === "雪") {
+                   document.body.style.background = "#f4f8ff";
+               } 
+              } 
       for (let i = 0; i < cities.length; i++) {
         const btn = document.createElement("button");
         btn.textContent = cities[i].name;
         buttons.appendChild(btn);
         //ボタンを押したらその都市のデータを取り出す
         btn.addEventListener("click",function () {
-            //天気と気温を画面に出す
-            result.textContent = 
-            cities[i].name + ":" +
-            cities[i].weather + " " +
-            cities[i].temp + "度";
-            //天気に合わせて背景色を変える
-              if (cities[i].weather === "晴れ") {
-                document.body.style.background = "#ffe08a";
-              } else if 
-              (cities[i].weather === "曇り") {
-                document.body.style.background = "#d0d4d9";
-               } else if 
-               (cities[i].weather === "雨") {
-                document.body.style.background = "#8ab4f8";
-               } else if 
-               (cities[i].weather === "雪") {
-                document.body.style.background = "#f4f8ff";
-               }  
-               
-            });
-        }
+          //天気と気温を画面に出す
+           showCity(i);
+           //ボタンを押したときに、その都市の番号を保存する
+           localStorage.setItem("city", i);
+          });
+      }
+      //ページを開いたときに、保存してある番号を取り出す
+      let saved = localStorage.getItem("city");
+      //保存がなかったら、なにもしない
+         if (saved !== null) {
+           //保存があったら、数字に直して、その都市の天気を出す
+          showCity(Number(saved));
+         }
+
+    
+              
 </script>
     
 </body>
