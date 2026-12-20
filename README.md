@@ -132,6 +132,7 @@ https://webcreator-fuma.github.io/todo-app/weather.html
 
 - 都市のボタンを押すと天気と気温が出る
 - 天気によって背景色が変わる
+- 最後に選んだ都市を覚えていて、次に開いても表示される
 
 
 ## 使用技術
@@ -163,3 +164,5 @@ HTML / CSS / JavaScript
 - cities.lengthで繰り返した
 - else ifで天気ごとに分けた
 - 配列とオブジェクトで都市のデータを作った
+- 関数にまとめて、ボタンを押したときとページを開いたときの2か所から呼んだ
+- localStorageで最後の選択を保存した
