@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>単語帳アプリ</title>
+    <style>
+    body {
+    font-family: sans-serif;
+    text-align: center;
+    background: #fffbe6;
+    margin-top: 60px;
+  }
+  h1 { color: #2563eb; }
+  #word {
+    font-size: 48px;
+    margin: 30px 0;
+  }
+  button {
+    font-size: 18px;
+    padding: 10px 20px;
+    margin: 5px;
+  }
+  #meaning {
+    font-size: 28px;
+  }
+  #count {
+   font-size: 28px;
+  }
+</style>
+</head>
+<body>
+    <h1>単語帳アプリ</h1>
+       <p>アプリを使って単語を覚えよう！</p>
+       <div id ="word"></div>
+       <div id ="meaning"></div>
+       <button id ="show">答えを見る</button>
+       <button id ="next">次へ</button>
+       <div id ="count">覚えた数:0</div>
+<script>
+    //単語のデータを用意する
+     const words =[ 
+        { en: "apple", ja: "りんご" },
+        { en: "banana", ja: "ばなな" },
+        { en: "grape", ja: "ぶどう" },
+        { en: "strawberry", ja: "いちご" },
+        { en: "peach", ja: "もも" },
+        { en: "cherry", ja: "さくらんぼ" },
+        { en: "orange", ja: "おれんじ" },
+     ];
+     //今の番号を覚える箱を作る
+    let index = 0;
+    //単語を画面に出す関数を作る
+    const wordEl = document.getElementById("word");
+     const meaningEl = document.getElementById("meaning");
+      const countEl = document.getElementById("count");
+      function showWord() {
+        wordEl.textContent = words[index].en;
+        meaningEl.textContent = "";
+      }
+      showWord();
+    //答えを見るボタンで、意味を出す
+    const showButton = document.getElementById("show");
+    showButton.addEventListener("click",function () {
+         meaningEl.textContent = words[index].ja;
+    });
+    //覚えたボタンで、数を増やして、次の単語に進む
+    let known = 0;
+    const nextButton = document.getElementById("next");
+    nextButton.addEventListener("click", function () {
+        known++;
+         //覚えた数を保存して、ページを開いたときに取り出す
+           localStorage.setItem("known",known);
+        countEl.textContent = "覚えた数:" + known;
+        index++;
+           if (index >= words.length) {
+            wordEl.textContent = "全部終わり！";
+            nextButton.disabled = true;
+            localStorage.removeItem("index");
+            localStorage.removeItem("known");
+            return;
+         }
+         localStorage.setItem("index",index);
+        showWord();
+    });
+    let saved = localStorage.getItem("known");
+      if (saved !== null) {
+        known = Number(saved);
+        countEl.textContent = "覚えた数:" + known;
+      }
+     let savedIndex = localStorage.getItem("index");
+        if (savedIndex !== null) {
+          index = Number(savedIndex);
+          showWord();
+        }
+</script>
+    
+</body>
+</html>
