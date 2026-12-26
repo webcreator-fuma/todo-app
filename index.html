@@ -14,6 +14,9 @@
     .card a { color: #2563eb; font-weight: bold; text-decoration: none; }
     .card a:hover { text-decoration: underline; }
     .card p { margin: 6px 0 0; font-size: 14px; color: #555; }
+    @media (min-width: 700px) { .cards {
+     display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+   }
   </style>
 </head>
 <body>
@@ -31,6 +34,7 @@
   </ul>
 
   <h2>制作物</h2>
+  <div class="cards">
   <div class="card">
     <a href="todo.html">ToDoアプリ</a>
     <p>追加・削除・完了の取り消し線。ブラウザを閉じても内容が残ります。</p>
@@ -115,6 +119,8 @@
     <a href="vocab.html">単語帳アプリ</a>
     <p>アプリを使って英単語を覚えよう！</p>
   </div>
+  </div>
+
   
   <h2>ソースコード</h2>
   <p><a href="https://github.com/webcreator-fuma/todo-app">GitHubで見る</a></p>
