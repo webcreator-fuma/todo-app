@@ -144,6 +144,13 @@ https://webcreator-fuma.github.io/todo-app/vocab.html
 - すべて終わると「全部終わり！」と出てくる
 - 最後まで行ったら、次開いたときは最初からになる
 
+## 18. カフェテラス
+https://webcreator-fuma.github.io/todo-app/cafe.html
+
+- メニュー、お店の情報、お問い合わせが載ってる
+- スマホでも見やすい
+
+
 
 ## 使用技術
 HTML / CSS / JavaScript
@@ -180,3 +187,4 @@ HTML / CSS / JavaScript
 - 関数でまとめて、ページを開いたときにも呼んだ
 - localStorageで、覚えた数と、今の番号を保存した
 - 最後まで行ったら、保存を消して、最初からにした
+- ulとli、max-widthとmargin:0 auto、classでカードの形にした（架空のお店のサイト）
