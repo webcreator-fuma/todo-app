@@ -26,6 +26,24 @@
             width: 100%;
             border-radius: 8px;
         }
+        input {
+            display: block;
+            width: 100%;
+            margin: 8px 0;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+        textarea {
+            display: block;
+            width: 100%;
+            margin: 8px 0;
+            padding: 10px;   
+            box-sizing: border-box;
+        }
+        button {
+            padding: 10px 20px;
+            font-size:16px;
+        }
     </style>
 </head>
 <body>
@@ -57,6 +75,33 @@
       </ul>
       <h2>お問い合わせ</h2>
       <p>電話:080-9999-7777</p>
+        <input type="text" id="name" placeholder="お名前">
+          <input type="email" id="email" placeholder="メールアドレス">
+          <textarea id="message" placeholder="メッセージ"></textarea>
+          <button id="send">送信</button>
+          <div id="result"></div>
+    <script>
+          //送信ボタンを押したら、入力が空かどうかを調べる
+          const nameEl = document.getElementById("name");
+          const emailEl = document.getElementById("email");
+          const messageEl = document.getElementById("message");
+          const sendButton = document.getElementById("send");
+          const resultEl = document.getElementById("result");
+          //空なら、エラーを出して、そこで終わる
+           sendButton.addEventListener("click",function () {
+             if (nameEl.value === "" ||
+                emailEl.value === "" ||
+                messageEl.value === "" ) {
+                    resultEl.textContent = "全部入力してください";
+                    return;
+                }
+                //全部入ってたら、「送信しました」と出す
+                resultEl.textContent ="送信しました";
+                nameEl.value = "";
+                emailEl.value = "";
+                messageEl.value = "";
+           });
 
+     </script>
 </body>
 </html>
