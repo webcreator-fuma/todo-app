@@ -188,3 +188,5 @@ HTML / CSS / JavaScript
 - localStorageで、覚えた数と、今の番号を保存した
 - 最後まで行ったら、保存を消して、最初からにした
 - ulとli、max-widthとmargin:0 auto、classでカードの形にした（架空のお店のサイト）
+- imgタグで写真を入れた
+- width:100%でスマホでもはみ出さないようにした
