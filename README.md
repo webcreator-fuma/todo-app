@@ -149,6 +149,9 @@ https://webcreator-fuma.github.io/todo-app/cafe.html
 
 - メニュー、お店の情報、お問い合わせが載ってる
 - スマホでも見やすい
+- 写真を入れた
+- お問い合わせフォームを足した（入力チェック付き）
+  
 
 
 
@@ -190,3 +193,4 @@ HTML / CSS / JavaScript
 - ulとli、max-widthとmargin:0 auto、classでカードの形にした（架空のお店のサイト）
 - imgタグで写真を入れた
 - width:100%でスマホでもはみ出さないようにした
+- ||で3つの空チェックをした
