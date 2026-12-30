@@ -151,6 +151,11 @@ https://webcreator-fuma.github.io/todo-app/cafe.html
 - スマホでも見やすい
 - 写真を入れた
 - お問い合わせフォームを足した（入力チェック付き）
+
+## 19. ポートフォリオ
+https://webcreator-fuma.github.io/todo-app/portfolio.html
+
+- 自己紹介とこれまでの作品が入っている
   
 
 
@@ -194,3 +199,5 @@ HTML / CSS / JavaScript
 - imgタグで写真を入れた
 - width:100%でスマホでもはみ出さないようにした
 - ||で3つの空チェックをした
+- a タグでリンクを作った
+- liの中にリンクと説明を書いた
